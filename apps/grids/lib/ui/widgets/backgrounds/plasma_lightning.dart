@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -6,7 +5,7 @@ import 'package:flutter/material.dart';
 /// Ambient plasma lightning arcs that occasionally crackle across the
 /// background in the theme's accent colour.
 class PlasmaLightning extends StatefulWidget {
-  const PlasmaLightning({
+  const new({
     super.key,
     this.color = const Color(0xFF00FFCC),
     this.boltWidth = 1.5,
@@ -28,7 +27,7 @@ class PlasmaLightning extends StatefulWidget {
 
 /// A single bolt: a jagged polyline with a glow that fades out.
 class _Bolt {
-  _Bolt({
+  new({
     required this.points,
     required this.color,
     required this.width,
@@ -79,7 +78,7 @@ class _PlasmaLightningState extends State<PlasmaLightning>
       vsync: this,
       duration: const Duration(seconds: 3600), // long running
     );
-    unawaited(_controller.repeat());
+    _controller.repeat();
     _nextSpawnAt = 1 + _random.nextDouble() * widget.spawnInterval;
   }
 
@@ -94,10 +93,7 @@ class _PlasmaLightningState extends State<PlasmaLightning>
     return RepaintBoundary(
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final layoutSize = Size(
-            constraints.maxWidth,
-            constraints.maxHeight,
-          );
+          final layoutSize = Size(constraints.maxWidth, constraints.maxHeight);
 
           return ListenableBuilder(
             listenable: _controller,
@@ -106,10 +102,7 @@ class _PlasmaLightningState extends State<PlasmaLightning>
               // Update bolt state before painting, not inside the painter.
               _tick(time, layoutSize);
               return CustomPaint(
-                painter: _LightningPainter(
-                  bolts: _bolts,
-                  time: time,
-                ),
+                painter: _LightningPainter(bolts: _bolts, time: time),
                 size: Size.infinite,
               );
             },
@@ -156,27 +149,17 @@ class _PlasmaLightningState extends State<PlasmaLightning>
     return switch (edge) {
       0 => Offset(_random.nextDouble() * size.width, 0),
       1 => Offset(size.width, _random.nextDouble() * size.height),
-      2 => Offset(
-        _random.nextDouble() * size.width,
-        size.height,
-      ),
+      2 => Offset(_random.nextDouble() * size.width, size.height),
       _ => Offset(0, _random.nextDouble() * size.height),
     };
   }
 
   /// Recursively subdivide the line with random perpendicular offsets to
   /// create a jagged lightning path.
-  List<Offset> _buildBoltPath(
-    Offset start,
-    Offset end,
-    int subdivisions,
-  ) {
+  List<Offset> _buildBoltPath(Offset start, Offset end, int subdivisions) {
     if (subdivisions <= 0) return [start, end];
 
-    final mid = Offset(
-      (start.dx + end.dx) / 2,
-      (start.dy + end.dy) / 2,
-    );
+    final mid = Offset((start.dx + end.dx) / 2, (start.dy + end.dy) / 2);
 
     // Perpendicular jitter proportional to segment length.
     final dx = end.dx - start.dx;
@@ -188,10 +171,7 @@ class _PlasmaLightningState extends State<PlasmaLightning>
     final perpX = -dy / len;
     final perpY = dx / len;
 
-    final displaced = Offset(
-      mid.dx + perpX * jitter,
-      mid.dy + perpY * jitter,
-    );
+    final displaced = Offset(mid.dx + perpX * jitter, mid.dy + perpY * jitter);
 
     final left = _buildBoltPath(start, displaced, subdivisions - 1);
     final right = _buildBoltPath(displaced, end, subdivisions - 1);
@@ -201,10 +181,7 @@ class _PlasmaLightningState extends State<PlasmaLightning>
 }
 
 class _LightningPainter extends CustomPainter {
-  const _LightningPainter({
-    required this.bolts,
-    required this.time,
-  });
+  const new({required this.bolts, required this.time});
 
   final List<_Bolt> bolts;
   final double time;

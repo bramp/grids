@@ -42,13 +42,7 @@ void main() {
         ..loadCustomPuzzle(demoGrid, id: 'demo')
         ..checkAnswer();
 
-      await _pumpAndMatch(
-        tester,
-        levelProvider,
-        themeProvider,
-        theme,
-        'main',
-      );
+      await _pumpAndMatch(tester, levelProvider, themeProvider, theme, 'main');
 
       // --- Page 2: Dice Dots Gallery ---
       // 16 columns, 10 rows. Fits a 16:9 landscape screen perfectly
@@ -111,10 +105,7 @@ Future<void> _pumpAndMatch(
         home: Scaffold(
           backgroundColor: theme.backgroundColor,
           body: const Center(
-            child: Padding(
-              padding: EdgeInsets.all(16),
-              child: GridWidget(),
-            ),
+            child: Padding(padding: EdgeInsets.all(16), child: GridWidget()),
           ),
         ),
       ),

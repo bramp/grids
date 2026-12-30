@@ -62,11 +62,7 @@ void main(List<String> args) {
       solutions = logicResult.solutions;
       solveTimeMs = sw.elapsedMilliseconds;
     } else {
-      final cached = cache.solve(
-        solver,
-        puzzle,
-        analyze: true,
-      );
+      final cached = cache.solve(solver, puzzle, analyze: true);
       result = cached.result;
       solutions = cached.solutions;
       solveTimeMs = cached.solveTimeMs;
@@ -105,11 +101,7 @@ void main(List<String> args) {
     SolveResult? result;
 
     if (!quickMode) {
-      final cached = cache.solve(
-        solver,
-        puzzle,
-        analyze: true,
-      );
+      final cached = cache.solve(solver, puzzle, analyze: true);
       solveTimeMs = cached.solveTimeMs;
       numSolutions = cached.result.solutions.length;
       result = cached.result;

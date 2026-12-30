@@ -7,11 +7,7 @@ import 'package:meta/meta.dart';
 @immutable
 class GridState {
   /// Internal constructor for high-performance initialization from raw bits.
-  const GridState({
-    required this.width,
-    required this.height,
-    required this.bits,
-  });
+  const new({required this.width, required this.height, required this.bits});
 
   /// The width of the grid this state applies to.
   final int width;

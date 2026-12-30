@@ -77,9 +77,7 @@ final _router = GoRouter(
           path: 'level/:id',
           pageBuilder: (context, state) {
             final id = state.pathParameters['id']!;
-            return NoTransitionPage(
-              child: GameScreen(levelId: id),
-            );
+            return NoTransitionPage(child: GameScreen(levelId: id));
           },
         ),
       ],
@@ -88,7 +86,7 @@ final _router = GoRouter(
 );
 
 class GridsApp extends StatelessWidget {
-  const GridsApp({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -157,7 +155,7 @@ class GridsApp extends StatelessWidget {
 /// where the browser's focus event fires before Flutter's render tree is fully
 /// laid out, causing `_RenderTheater` to be accessed without a size.
 class _DeferredFocusOverlay extends StatefulWidget {
-  const _DeferredFocusOverlay({required this.child});
+  const new({required this.child});
   final Widget child;
 
   @override
@@ -185,10 +183,7 @@ class _DeferredFocusOverlayState extends State<_DeferredFocusOverlay> {
 }
 
 class GameScreen extends StatefulWidget {
-  const GameScreen({
-    required this.levelId,
-    super.key,
-  });
+  const new({required this.levelId, super.key});
 
   final String levelId;
 
@@ -253,9 +248,7 @@ class _GameScreenState extends State<GameScreen> {
         child: Scaffold(
           backgroundColor: Colors.transparent,
           appBar: const GameAppBar(),
-          body: _GameBody(
-            showWin: provider.showWinAnimation,
-          ),
+          body: _GameBody(showWin: provider.showWinAnimation),
         ),
       ),
     );
@@ -263,7 +256,7 @@ class _GameScreenState extends State<GameScreen> {
 }
 
 class _GameBody extends StatelessWidget {
-  const _GameBody({required this.showWin});
+  const new({required this.showWin});
 
   final bool showWin;
 
@@ -272,10 +265,7 @@ class _GameBody extends StatelessWidget {
     Widget body = const Column(
       children: [
         Expanded(
-          child: Padding(
-            padding: EdgeInsets.all(8),
-            child: GridWidget(),
-          ),
+          child: Padding(padding: EdgeInsets.all(8), child: GridWidget()),
         ),
         GameBottomBar(),
       ],

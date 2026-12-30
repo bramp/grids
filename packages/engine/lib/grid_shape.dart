@@ -6,7 +6,7 @@ import 'package:meta/meta.dart';
 /// a reference point.
 @immutable
 class GridShape {
-  factory GridShape(Set<(int, int)> offsets) {
+  factory(Set<(int, int)> offsets) {
     final signature = _computeSignature(offsets);
 
     final rotationOffsets = <Set<(int, int)>>[];
@@ -24,7 +24,7 @@ class GridShape {
     return GridShape._(offsets, signature, rotations);
   }
 
-  const GridShape._(this.offsets, this.signature, [this.rotations = const []]);
+  const new _(this.offsets, this.signature, [this.rotations = const []]);
 
   /// The relative offsets from the reference point that define this shape.
   final Set<(int, int)> offsets;
@@ -59,7 +59,7 @@ class GridShape {
 
 /// A contiguous area on the grid.
 class GridArea {
-  const GridArea(this.points);
+  const new(this.points);
 
   /// The set of absolute points that make up this area.
   final List<GridPoint> points;

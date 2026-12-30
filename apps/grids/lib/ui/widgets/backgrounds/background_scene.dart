@@ -8,7 +8,7 @@ import 'package:flutter/material.dart';
 /// swapped freely — use `AnimatedBackgroundSwitcher` for smooth transitions.
 @immutable
 class BackgroundScene {
-  const BackgroundScene({
+  const new({
     required this.name,
     required this.backgroundColor,
     this.layers = const [],

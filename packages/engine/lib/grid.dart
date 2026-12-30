@@ -6,7 +6,7 @@ import 'package:meta/meta.dart';
 /// Represents the static structure of a puzzle grid.
 @immutable
 class Grid {
-  const Grid({
+  const new({
     required this.width,
     required this.height,
     required this.mechanics,
@@ -16,7 +16,7 @@ class Grid {
        );
 
   /// Creates a completely blank grid of the specified dimensions.
-  factory Grid.empty({required int width, required int height}) {
+  factory empty({required int width, required int height}) {
     return Grid(
       width: width,
       height: height,

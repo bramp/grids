@@ -12,7 +12,7 @@ import 'package:grids_engine/puzzle.dart';
 ///   1. Rotating the grid by a multiple of 90°.
 ///   2. Globally substituting one color for another throughout the puzzle.
 class PuzzleCanonical {
-  PuzzleCanonical._();
+  new _();
 
   /// Returns a canonical string signature for [puzzle].
   ///
@@ -92,9 +92,8 @@ class PuzzleCanonical {
         if (cell.yellowPetals > 0) CellColor.yellow,
       ] else ...[
         // If tied (2 yellow, 2 purple), order by enum index to be stable
-        ...[CellColor.yellow, CellColor.purple]..sort(
-          (a, b) => a.index.compareTo(b.index),
-        ),
+        ...[CellColor.yellow, CellColor.purple]
+          ..sort((a, b) => a.index.compareTo(b.index)),
       ],
     ],
     BlankCell() => const <CellColor>[],

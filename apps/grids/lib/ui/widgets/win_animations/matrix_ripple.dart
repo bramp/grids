@@ -13,7 +13,7 @@ import 'package:flutter/rendering.dart';
 /// Call [MatrixRipple.precache] once at app startup (e.g. in `main()`) to
 /// compile the shader ahead of time so the widget can use it synchronously.
 class MatrixRipple extends StatefulWidget {
-  const MatrixRipple({
+  const new({
     required this.child,
     super.key,
     this.color = const Color(0xFF00FFCC),
@@ -78,10 +78,7 @@ class _MatrixRippleState extends State<MatrixRipple>
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: widget.duration,
-    );
+    _controller = AnimationController(vsync: this, duration: widget.duration);
     _controller.addStatusListener((status) {
       if (status == AnimationStatus.completed) {
         widget.onComplete?.call();
@@ -119,7 +116,7 @@ class _MatrixRippleState extends State<MatrixRipple>
     if (!mounted) return;
     setState(() => _snapshot = image);
     if (_shader != null) {
-      unawaited(_controller.forward());
+      _controller.forward();
     }
   }
 
@@ -134,10 +131,7 @@ class _MatrixRippleState extends State<MatrixRipple>
         // Opacity once the shader takes over rendering.
         Opacity(
           opacity: animating ? 0 : 1,
-          child: RepaintBoundary(
-            key: _boundaryKey,
-            child: widget.child,
-          ),
+          child: RepaintBoundary(key: _boundaryKey, child: widget.child),
         ),
         if (animating)
           Positioned.fill(
@@ -170,7 +164,7 @@ class _MatrixRippleState extends State<MatrixRipple>
 }
 
 class _RippleShaderPainter extends CustomPainter {
-  const _RippleShaderPainter({
+  const new({
     required this.shader,
     required this.image,
     required this.progress,
@@ -213,10 +207,7 @@ class _RippleShaderPainter extends CustomPainter {
       // uTexture (sampler2D) → sampler 0
       ..setImageSampler(0, image);
 
-    canvas.drawRect(
-      Offset.zero & size,
-      Paint()..shader = shader,
-    );
+    canvas.drawRect(Offset.zero & size, Paint()..shader = shader);
   }
 
   @override

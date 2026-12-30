@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -6,7 +5,7 @@ import 'package:flutter/material.dart';
 /// A brief digital glitch followed by large holographic "SOLVED" text
 /// composed of scanning green lines, with a slow horizontal scan-line sweep.
 class HolographicOverlay extends StatefulWidget {
-  const HolographicOverlay({
+  const new({
     super.key,
     this.color = const Color(0xFF00FFCC),
     this.text = 'SOLVED',
@@ -37,12 +36,9 @@ class _HolographicOverlayState extends State<HolographicOverlay>
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: widget.duration,
-    );
+    _controller = AnimationController(vsync: this, duration: widget.duration);
     _glitchBars = List.generate(8, (_) => _rng.nextDouble());
-    unawaited(_controller.forward());
+    _controller.forward();
   }
 
   @override
@@ -73,7 +69,7 @@ class _HolographicOverlayState extends State<HolographicOverlay>
 }
 
 class _HoloPainter extends CustomPainter {
-  const _HoloPainter({
+  const new({
     required this.progress,
     required this.color,
     required this.text,
@@ -94,10 +90,7 @@ class _HoloPainter extends CustomPainter {
       final barHeight = size.height * 0.015;
       for (final y in glitchBars) {
         final rect = Rect.fromLTWH(0, y * size.height, size.width, barHeight);
-        canvas.drawRect(
-          rect,
-          Paint()..color = color.withValues(alpha: alpha),
-        );
+        canvas.drawRect(rect, Paint()..color = color.withValues(alpha: alpha));
       }
     }
 

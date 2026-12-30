@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -6,7 +5,7 @@ import 'package:flutter/material.dart';
 /// Particles rush inward from the edges, collide at the centre to form an
 /// energy sphere, then pop outward in a circular shockwave ripple.
 class ParticleImplosion extends StatefulWidget {
-  const ParticleImplosion({
+  const new({
     super.key,
     this.color = const Color(0xFF00FFCC),
     this.particleCount = 80,
@@ -27,7 +26,7 @@ class ParticleImplosion extends StatefulWidget {
 }
 
 class _Dot {
-  _Dot({
+  new({
     required this.angle,
     required this.startRadius,
     required this.size,
@@ -51,10 +50,7 @@ class _ParticleImplosionState extends State<ParticleImplosion>
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: widget.duration,
-    );
+    _controller = AnimationController(vsync: this, duration: widget.duration);
 
     _dots = List.generate(widget.particleCount, (_) {
       return _Dot(
@@ -65,7 +61,7 @@ class _ParticleImplosionState extends State<ParticleImplosion>
       );
     });
 
-    unawaited(_controller.forward());
+    _controller.forward();
   }
 
   @override
@@ -95,11 +91,7 @@ class _ParticleImplosionState extends State<ParticleImplosion>
 }
 
 class _ImplosionPainter extends CustomPainter {
-  const _ImplosionPainter({
-    required this.progress,
-    required this.dots,
-    required this.color,
-  });
+  const new({required this.progress, required this.dots, required this.color});
 
   final double progress;
   final List<_Dot> dots;

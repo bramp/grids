@@ -4,7 +4,7 @@ import 'package:grids/services/preferences_service.dart';
 import 'package:grids_engine/grid_state.dart';
 
 class ProgressService {
-  ProgressService(this._prefs);
+  new(this._prefs);
 
   final PreferencesService _prefs;
 

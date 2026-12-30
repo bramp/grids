@@ -10,7 +10,7 @@ import 'package:grids_engine/rule_validator.dart';
 /// that share its current lit/unlit state. Cells that are off the edge of
 /// the grid are ignored.
 class FlowerValidator extends RuleValidator {
-  const FlowerValidator();
+  const new();
 
   @override
   ValidationResult validate(Puzzle puzzle, List<GridPoint> area) {

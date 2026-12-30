@@ -6,7 +6,7 @@ import 'package:grids_engine/grid_point.dart';
 import 'package:provider/provider.dart';
 
 class GridCellWidget extends StatefulWidget {
-  const GridCellWidget({required this.point, super.key});
+  const new({required this.point, super.key});
   final GridPoint point;
 
   @override
@@ -53,12 +53,10 @@ class _GridCellWidgetState extends State<GridCellWidget> {
       return mechanicWidget;
     }
 
-    final selectionColor = context.select<LevelProvider, Color?>(
-      (p) {
-        final hex = p.currentLevel.selectionColor;
-        return hex != null ? Color(hex) : null;
-      },
-    );
+    final selectionColor = context.select<LevelProvider, Color?>((p) {
+      final hex = p.currentLevel.selectionColor;
+      return hex != null ? Color(hex) : null;
+    });
 
     final paddedCell = Padding(
       padding: EdgeInsets.all(theme.cellPadding),

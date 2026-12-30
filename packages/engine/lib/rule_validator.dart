@@ -5,7 +5,7 @@ import 'package:meta/meta.dart';
 
 @immutable
 class ValidationError {
-  const ValidationError(this.point, this.message);
+  const new(this.point, this.message);
 
   final GridPoint point;
   final String message;
@@ -27,12 +27,12 @@ class ValidationError {
 
 /// The result returned from validating a specific region of the puzzle.
 class ValidationResult {
-  ValidationResult._(this.isValid, this.errors);
+  new _(this.isValid, this.errors);
 
-  factory ValidationResult.success() => ValidationResult._(true, []);
+  factory success() => ValidationResult._(true, []);
 
   /// Creates a failure result with a list of violating [ValidationError]s.
-  factory ValidationResult.failure(List<ValidationError> errors) =>
+  factory failure(List<ValidationError> errors) =>
       ValidationResult._(false, errors);
 
   final bool isValid;
@@ -44,7 +44,7 @@ class ValidationResult {
 
 /// A rule that can be applied to a contiguous area of the puzzle.
 abstract class RuleValidator {
-  const RuleValidator();
+  const new();
 
   /// Validates a single contiguous area from a puzzle.
   ///

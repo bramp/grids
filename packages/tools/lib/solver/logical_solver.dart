@@ -6,7 +6,7 @@ import 'package:grids_engine/puzzle_validator.dart';
 
 /// The result of running a [LogicalSolver].
 class LogicalSolveResult {
-  const LogicalSolveResult(
+  const new(
     this.solutions, {
     this.errorHistogram = const {},
     this.deadEnds = 0,
@@ -66,7 +66,7 @@ class LogicalSolveResult {
 
 /// Shared mutable state for a single [LogicalSolver.solve] invocation.
 class _SolveContext {
-  _SolveContext({
+  new({
     required this.basePuzzle,
     required this.bitMasks,
     required this.deduplicate,
@@ -91,7 +91,7 @@ class _SolveContext {
 
 /// A simple brute-force backtracking solver for Grids puzzles.
 class LogicalSolver {
-  LogicalSolver({PuzzleValidator? validator})
+  new({PuzzleValidator? validator})
     : _validator = validator ?? PuzzleValidator();
 
   // TODO(bramp): Based on the puzzle, we can enable/disable validators.
@@ -300,9 +300,7 @@ class LogicalSolver {
     final mechanicAreas = <String>[];
 
     for (final area in areas) {
-      final hasMechanic = area.any(
-        (pt) => puzzle.getCell(pt) is! BlankCell,
-      );
+      final hasMechanic = area.any((pt) => puzzle.getCell(pt) is! BlankCell);
       if (hasMechanic) {
         final sortedPts = area.toList()..sort();
         final litState = puzzle.isLit(sortedPts.first) ? '1' : '0';

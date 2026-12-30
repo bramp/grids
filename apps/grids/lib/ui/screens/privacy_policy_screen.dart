@@ -13,15 +13,10 @@ const _privacyAsset = 'web/privacy.html';
 /// On native platforms, pushes an in-app screen with the same content.
 Future<void> showPrivacyPolicy(BuildContext context) async {
   if (kIsWeb) {
-    await launchUrl(
-      Uri.parse('privacy.html'),
-      webOnlyWindowName: '_blank',
-    );
+    await launchUrl(Uri.parse('privacy.html'), webOnlyWindowName: '_blank');
   } else {
     await Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => const PrivacyPolicyScreen(),
-      ),
+      MaterialPageRoute<void>(builder: (_) => const PrivacyPolicyScreen()),
     );
   }
 }
@@ -29,7 +24,7 @@ Future<void> showPrivacyPolicy(BuildContext context) async {
 /// Renders the privacy policy HTML from [web/privacy.html] using
 /// [HtmlWidget] from `flutter_widget_from_html_core`.
 class PrivacyPolicyScreen extends StatelessWidget {
-  const PrivacyPolicyScreen({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {

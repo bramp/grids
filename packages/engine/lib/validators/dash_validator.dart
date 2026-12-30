@@ -8,7 +8,7 @@ import 'package:grids_engine/rule_validator.dart';
 /// shaped contiguous areas, with the dash situated in the exact same relative
 /// position within the area.
 class DashValidator extends RuleValidator {
-  const DashValidator();
+  const new();
 
   @override
   ValidationResult validate(Puzzle puzzle, List<GridPoint> area) {

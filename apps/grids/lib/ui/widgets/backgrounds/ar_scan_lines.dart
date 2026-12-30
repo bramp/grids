@@ -1,11 +1,9 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 
 /// Subtle horizontal scan-line overlay with a slow sweep effect, evoking an
 /// augmented-reality heads-up display.
 class ArScanLines extends StatefulWidget {
-  const ArScanLines({
+  const new({
     super.key,
     this.lineSpacing = 3.0,
     this.lineColor = const Color(0xFF00FFCC),
@@ -36,7 +34,7 @@ class _ArScanLinesState extends State<ArScanLines>
       vsync: this,
       duration: widget.sweepDuration,
     );
-    unawaited(_controller.repeat());
+    _controller.repeat();
   }
 
   @override
@@ -66,7 +64,7 @@ class _ArScanLinesState extends State<ArScanLines>
 }
 
 class _ScanLinePainter extends CustomPainter {
-  const _ScanLinePainter({
+  const new({
     required this.lineSpacing,
     required this.lineColor,
     required this.sweepProgress,

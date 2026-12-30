@@ -25,31 +25,25 @@ void main() {
       expect(puzzle, isValidPuzzle(validator));
     });
 
-    test(
-      'Complex invalid puzzle combination '
-      '(multiple rules fail independently across areas)',
-      () {
-        final puzzle = GridFormat.parse('''
+    test('Complex invalid puzzle combination '
+        '(multiple rules fail independently across areas)', () {
+      final puzzle = GridFormat.parse('''
           R . .
           . . .
           . . 3
         '''); // By default all unlit, making an area of 9
 
-        final validator = PuzzleValidator();
-        final result = validator.validate(puzzle);
+      final validator = PuzzleValidator();
+      final result = validator.validate(puzzle);
 
-        expect(result.isValid, isFalse);
-        expect(
-          result.errors.map((e) => e.point),
-          containsAll([
-            puzzle.pointAt(0, 0), // Red diamond rule failure
-            puzzle.pointAt(
-              2,
-              2,
-            ), // Black diamond rule / number cell rule failure
-          ]),
-        );
-      },
-    );
+      expect(result.isValid, isFalse);
+      expect(
+        result.errors.map((e) => e.point),
+        containsAll([
+          puzzle.pointAt(0, 0), // Red diamond rule failure
+          puzzle.pointAt(2, 2), // Black diamond rule / number cell rule failure
+        ]),
+      );
+    });
   });
 }

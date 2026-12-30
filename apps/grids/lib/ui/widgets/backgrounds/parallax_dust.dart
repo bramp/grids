@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -10,7 +9,7 @@ import 'package:flutter/material.dart';
 /// activity is detected, the particles drift gently on their own.
 // TODO(bramp): Use device accelerometer/gyroscope on mobile for parallax.
 class ParallaxDust extends StatefulWidget {
-  const ParallaxDust({
+  const new({
     super.key,
     this.random,
     this.density = 0.0005,
@@ -49,7 +48,7 @@ class ParallaxDust extends StatefulWidget {
 }
 
 class _Particle {
-  _Particle({
+  new({
     required this.x,
     required this.y,
     required this.depth,
@@ -98,7 +97,7 @@ class _ParallaxDustState extends State<ParallaxDust>
       vsync: this,
       duration: const Duration(seconds: 180),
     );
-    unawaited(_controller.repeat());
+    _controller.repeat();
 
     _rng = widget.random ?? Random(123);
   }
@@ -174,11 +173,7 @@ class _ParallaxDustState extends State<ParallaxDust>
         // Rounding remainder – put in last rect.
         if (placed < deficit) {
           _particles.addAll(
-            _generateParticlesInRect(
-              _rng,
-              rects.last,
-              deficit - placed,
-            ),
+            _generateParticlesInRect(_rng, rects.last, deficit - placed),
           );
         }
       }
@@ -265,7 +260,7 @@ class _ParallaxDustState extends State<ParallaxDust>
 }
 
 class _DustPainter extends CustomPainter {
-  _DustPainter({
+  new({
     required this.particles,
     required this.pointerNorm,
     required this.maxShift,

@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -6,7 +5,7 @@ import 'package:flutter/material.dart';
 /// An expanding circular shockwave of geometric vector lines erupts from the
 /// centre, followed by concentric ripple rings that fade outward.
 class ShockwaveRing extends StatefulWidget {
-  const ShockwaveRing({
+  const new({
     super.key,
     this.color = const Color(0xFF00FFCC),
     this.ringCount = 5,
@@ -33,11 +32,8 @@ class _ShockwaveRingState extends State<ShockwaveRing>
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: widget.duration,
-    );
-    unawaited(_controller.forward());
+    _controller = AnimationController(vsync: this, duration: widget.duration);
+    _controller.forward();
   }
 
   @override
@@ -67,7 +63,7 @@ class _ShockwaveRingState extends State<ShockwaveRing>
 }
 
 class _ShockwavePainter extends CustomPainter {
-  const _ShockwavePainter({
+  const new({
     required this.progress,
     required this.color,
     required this.ringCount,
@@ -101,10 +97,7 @@ class _ShockwavePainter extends CustomPainter {
         ..lineTo(pos + 40, 0)
         ..close();
 
-      canvas.drawPath(
-        path,
-        Paint()..color = color.withValues(alpha: alpha),
-      );
+      canvas.drawPath(path, Paint()..color = color.withValues(alpha: alpha));
     }
 
     // Phase 2: primary shockwave ring (0.05 → 0.60).

@@ -193,9 +193,7 @@ class GridFormat {
                 cell = const BlankCell();
               }
             } else {
-              throw ArgumentError(
-                "Unknown symbol '$subToken' in ASCII grid.",
-              );
+              throw ArgumentError("Unknown symbol '$subToken' in ASCII grid.");
             }
 
             if (isLocked) {

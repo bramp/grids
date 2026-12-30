@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -6,7 +5,7 @@ import 'package:flutter/material.dart';
 /// Animated background of soft, blurred orbs that drift in slow lava-lamp
 /// style paths.
 class GaussianOrbs extends StatefulWidget {
-  const GaussianOrbs({super.key});
+  const new({super.key});
 
   @override
   State<GaussianOrbs> createState() => _GaussianOrbsState();
@@ -15,7 +14,7 @@ class GaussianOrbs extends StatefulWidget {
 /// Each orb carries its own set of harmonic coefficients so the combined
 /// motion looks organic — like a lava lamp blob lazily drifting around.
 class _Orb {
-  _Orb({
+  new({
     required this.radius,
     required this.color,
     required this.harmonicsX,
@@ -70,7 +69,7 @@ class _GaussianOrbsState extends State<GaussianOrbs>
       vsync: this,
       duration: const Duration(seconds: 240),
     );
-    unawaited(_driftController.repeat());
+    _driftController.repeat();
 
     _orbs = _generateOrbs();
   }
@@ -158,10 +157,7 @@ class _GaussianOrbsState extends State<GaussianOrbs>
 }
 
 class _OrbPainter extends CustomPainter {
-  const _OrbPainter({
-    required this.orbs,
-    required this.driftSeconds,
-  });
+  const new({required this.orbs, required this.driftSeconds});
 
   final List<_Orb> orbs;
   final double driftSeconds;
@@ -171,10 +167,7 @@ class _OrbPainter extends CustomPainter {
     for (final orb in orbs) {
       final pos = orb.positionAt(driftSeconds);
 
-      final center = Offset(
-        pos.dx * size.width,
-        pos.dy * size.height,
-      );
+      final center = Offset(pos.dx * size.width, pos.dy * size.height);
 
       // Breathing size: ±20% of base radius.
       final breathAngle = driftSeconds * orb.breathFreq + orb.breathPhase;

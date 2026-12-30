@@ -14,7 +14,7 @@ enum LockType {
 
 @immutable
 sealed class Cell {
-  const Cell({this.lockType = LockType.unlocked});
+  const new({this.lockType = LockType.unlocked});
 
   /// The locking state of this cell.
   final LockType lockType;
@@ -42,7 +42,7 @@ sealed class Cell {
 
 /// A cell representing a blank space that can be locked (immutable).
 class BlankCell extends Cell {
-  const BlankCell({super.lockType = LockType.unlocked});
+  const new({super.lockType = LockType.unlocked});
 
   @override
   Cell lock({required bool isLit}) =>
@@ -71,10 +71,9 @@ enum CellColor {
   purple('P'),
   white('W'),
   cyan('C'),
-  green('G')
-  ;
+  green('G');
 
-  const CellColor(this.symbol);
+  new(this.symbol);
 
   /// The character prefix used for this color in ASCII representations.
   final String symbol;
@@ -90,7 +89,7 @@ enum CellColor {
 
 /// The Diamond cell.
 class DiamondCell extends Cell {
-  const DiamondCell(this.color, {super.lockType = LockType.unlocked});
+  const new(this.color, {super.lockType = LockType.unlocked});
 
   @override
   final CellColor color;
@@ -118,7 +117,7 @@ class DiamondCell extends Cell {
 
 /// The Strict Number cell.
 class NumberCell extends Cell {
-  const NumberCell(
+  const new(
     this.number, {
     this.color = CellColor.black,
     super.lockType = LockType.unlocked,
@@ -154,7 +153,7 @@ class NumberCell extends Cell {
 
 /// The Flower cell.
 class FlowerCell extends Cell {
-  const FlowerCell(this.yellowPetals, {super.lockType = LockType.unlocked})
+  const new(this.yellowPetals, {super.lockType = LockType.unlocked})
     : assert(
         yellowPetals >= 0 && yellowPetals <= 4,
         'FlowerCell yellowPetals must be between 0 and 4',
@@ -193,7 +192,7 @@ class FlowerCell extends Cell {
 
 /// The Dash cell.
 class DashCell extends Cell {
-  const DashCell(this.color, {super.lockType = LockType.unlocked});
+  const new(this.color, {super.lockType = LockType.unlocked});
 
   @override
   final CellColor color;
@@ -221,7 +220,7 @@ class DashCell extends Cell {
 
 /// The Diagonal Dash cell (allows rotational matching).
 class DiagonalDashCell extends Cell {
-  const DiagonalDashCell(this.color, {super.lockType = LockType.unlocked});
+  const new(this.color, {super.lockType = LockType.unlocked});
 
   @override
   final CellColor color;
@@ -251,7 +250,7 @@ class DiagonalDashCell extends Cell {
 /// by validation and scoring. It effectively acts as a wall or a hole in the
 /// grid.
 class VoidCell extends Cell {
-  const VoidCell() : super(lockType: LockType.lockedUnlit);
+  const new() : super(lockType: LockType.lockedUnlit);
 
   @override
   Cell lock({required bool isLit}) => this; // Always locked.

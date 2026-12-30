@@ -11,7 +11,7 @@ import 'package:test/test.dart';
 Matcher isValidPuzzle(PuzzleValidator validator) => _IsValidPuzzle(validator);
 
 class _IsValidPuzzle extends Matcher {
-  const _IsValidPuzzle(this.validator);
+  const new(this.validator);
 
   final PuzzleValidator validator;
 

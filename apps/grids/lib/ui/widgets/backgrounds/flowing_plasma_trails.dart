@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -8,7 +7,7 @@ import 'package:flutter/material.dart';
 /// Each trail is a short chain of fading control points rendered as a
 /// soft gradient path.
 class FlowingPlasmaTrails extends StatefulWidget {
-  const FlowingPlasmaTrails({
+  const new({
     super.key,
     this.trailCount = 6,
     this.trailColor = const Color(0xFF00FFCC),
@@ -25,7 +24,7 @@ class FlowingPlasmaTrails extends StatefulWidget {
 }
 
 class _Trail {
-  _Trail({
+  new({
     required this.controlPoints,
     required this.speeds,
     required this.phases,
@@ -67,7 +66,7 @@ class _FlowingPlasmaTrailsState extends State<FlowingPlasmaTrails>
       vsync: this,
       duration: const Duration(seconds: 300),
     );
-    unawaited(_controller.repeat());
+    _controller.repeat();
 
     _trails = List.generate(widget.trailCount, (i) {
       final points = List.generate(5, (_) {
@@ -124,7 +123,7 @@ class _FlowingPlasmaTrailsState extends State<FlowingPlasmaTrails>
 }
 
 class _TrailPainter extends CustomPainter {
-  const _TrailPainter({required this.trails, required this.time});
+  const new({required this.trails, required this.time});
 
   final List<_Trail> trails;
   final double time;

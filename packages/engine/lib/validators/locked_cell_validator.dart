@@ -6,7 +6,7 @@ import 'package:grids_engine/rule_validator.dart';
 ///
 /// This is really to catch UI / Testing bugs.
 class LockedCellValidator extends RuleValidator {
-  const LockedCellValidator();
+  const new();
 
   @override
   ValidationResult validate(Puzzle puzzle, List<GridPoint> area) {

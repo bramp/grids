@@ -132,12 +132,10 @@ Puzzle _attemptGenerate({
         final color =
             CellColor.values[nextColorIndex % CellColor.values.length];
         nextColorIndex++;
-        newMechanics[pts[0]] = DiamondCell(
-          color,
-        ).lock(isLit: basePuzzle.isLit(pts[0]));
-        newMechanics[pts[1]] = DiamondCell(
-          color,
-        ).lock(isLit: basePuzzle.isLit(pts[1]));
+        newMechanics[pts[0]] = DiamondCell(color)
+            .lock(isLit: basePuzzle.isLit(pts[0]));
+        newMechanics[pts[1]] = DiamondCell(color)
+            .lock(isLit: basePuzzle.isLit(pts[1]));
       } else if (type == 'flower') {
         final pt = area[random.nextInt(area.length)];
         final isLit = basePuzzle.isLit(pt);

@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -6,7 +5,7 @@ import 'package:flutter/material.dart';
 /// A large ring of orbiting energy particles, evoking a particle accelerator
 /// chamber behind the puzzle grid.
 class ParticleAcceleratorRing extends StatefulWidget {
-  const ParticleAcceleratorRing({
+  const new({
     super.key,
     this.particleCount = 60,
     this.color = const Color(0xFF00FFCC),
@@ -32,7 +31,7 @@ class ParticleAcceleratorRing extends StatefulWidget {
 }
 
 class _RingParticle {
-  _RingParticle({
+  new({
     required this.angle,
     required this.speed,
     required this.radiusOffset,
@@ -67,7 +66,7 @@ class _ParticleAcceleratorRingState extends State<ParticleAcceleratorRing>
       vsync: this,
       duration: const Duration(seconds: 600),
     );
-    unawaited(_controller.repeat());
+    _controller.repeat();
 
     _particles = List.generate(widget.particleCount, (_) {
       return _RingParticle(
@@ -109,7 +108,7 @@ class _ParticleAcceleratorRingState extends State<ParticleAcceleratorRing>
 }
 
 class _AcceleratorPainter extends CustomPainter {
-  const _AcceleratorPainter({
+  const new({
     required this.particles,
     required this.color,
     required this.secondaryColor,
@@ -146,10 +145,7 @@ class _AcceleratorPainter extends CustomPainter {
     for (var i = 0; i < 4; i++) {
       final startAngle = i * pi / 2 + time * 0.02;
       canvas.drawArc(
-        Rect.fromCircle(
-          center: Offset(cx, cy),
-          radius: radius + spread * 0.4,
-        ),
+        Rect.fromCircle(center: Offset(cx, cy), radius: radius + spread * 0.4),
         startAngle,
         pi / 6,
         false,

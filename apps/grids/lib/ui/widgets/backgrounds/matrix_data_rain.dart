@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -6,7 +5,7 @@ import 'package:flutter/material.dart';
 /// Columns of tiny hexadecimal characters falling slowly, like a muted
 /// "Matrix" data rain effect.
 class MatrixDataRain extends StatefulWidget {
-  const MatrixDataRain({
+  const new({
     super.key,
     this.columnWidth = 18.0,
     this.charHeight = 14.0,
@@ -35,11 +34,7 @@ class MatrixDataRain extends StatefulWidget {
 }
 
 class _Column {
-  _Column({
-    required this.chars,
-    required this.speed,
-    required this.phaseOffset,
-  });
+  new({required this.chars, required this.speed, required this.phaseOffset});
 
   final List<String> chars;
   final double speed;
@@ -63,7 +58,7 @@ class _MatrixDataRainState extends State<MatrixDataRain>
       vsync: this,
       duration: const Duration(seconds: 3600),
     );
-    unawaited(_controller.repeat());
+    _controller.repeat();
   }
 
   void _ensureColumns(Size size) {
@@ -127,7 +122,7 @@ class _MatrixDataRainState extends State<MatrixDataRain>
 }
 
 class _RainPainter extends CustomPainter {
-  const _RainPainter({
+  const new({
     required this.columns,
     required this.time,
     required this.columnWidth,

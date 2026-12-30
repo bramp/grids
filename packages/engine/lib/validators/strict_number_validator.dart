@@ -15,7 +15,7 @@ import 'package:grids_engine/rule_validator.dart';
 /// If the sum is zero (e.g., K-2 and K2 in the same area), the area can
 /// be any size. Negative sums (net negative) are never allowed.
 class StrictNumberValidator extends RuleValidator {
-  const StrictNumberValidator();
+  const new();
 
   @override
   ValidationResult validate(Puzzle puzzle, List<GridPoint> area) {

@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -6,7 +5,7 @@ import 'package:flutter/material.dart';
 /// Hex-code fragments burst outward from the centre like digital confetti,
 /// preceded by a brief full-screen neon flash.
 class CodeBurst extends StatefulWidget {
-  const CodeBurst({
+  const new({
     super.key,
     this.color = const Color(0xFF00FFCC),
     this.particleCount = 120,
@@ -27,7 +26,7 @@ class CodeBurst extends StatefulWidget {
 }
 
 class _Particle {
-  _Particle({
+  new({
     required this.text,
     required this.angle,
     required this.speed,
@@ -61,10 +60,7 @@ class _CodeBurstState extends State<CodeBurst>
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: widget.duration,
-    );
+    _controller = AnimationController(vsync: this, duration: widget.duration);
 
     _particles = List.generate(widget.particleCount, (_) {
       final len = 2 + _rng.nextInt(3); // 2–4 hex chars
@@ -80,7 +76,7 @@ class _CodeBurstState extends State<CodeBurst>
       );
     });
 
-    unawaited(_controller.forward());
+    _controller.forward();
   }
 
   @override
@@ -110,7 +106,7 @@ class _CodeBurstState extends State<CodeBurst>
 }
 
 class _CodeBurstPainter extends CustomPainter {
-  const _CodeBurstPainter({
+  const new({
     required this.progress,
     required this.particles,
     required this.color,
