@@ -50,6 +50,7 @@ app.*.map.json
 # Local temporary files
 analyze_output.txt
 *.txt
+!apps/grids/web/robots.txt
 *.py
 
 # Golden test failure artifacts
