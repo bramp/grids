@@ -47,7 +47,7 @@ class SettingsDialog extends StatelessWidget {
                   const ListTile(
                     leading: Icon(Icons.grid_on),
                     title: Text('Grids'),
-                    subtitle: Text('A logic puzzle game built with Flutter.'),
+                    subtitle: Text('A collection of grid-based logic puzzles.'),
                   ),
                   ListTile(
                     leading: const Icon(Icons.tag),
