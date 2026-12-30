@@ -14,7 +14,7 @@ import 'package:grids_engine/rule_validator.dart';
 
 /// The active puzzle grid that the user is interacting with.
 class LevelProvider extends ChangeNotifier {
-  LevelProvider(this._progressService, this._analytics) {
+  new(this._progressService, this._analytics) {
     // Determine unlocked groups initially
     _refreshUnlockedGroups();
 

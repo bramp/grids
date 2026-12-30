@@ -8,7 +8,7 @@ import 'package:meta/meta.dart';
 /// and the puzzle itself.
 @immutable
 class Level {
-  Level({
+  new({
     required this.id,
     required this.puzzle,
     this.knownSolutions = const [],

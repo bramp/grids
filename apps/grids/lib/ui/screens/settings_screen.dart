@@ -14,7 +14,7 @@ Future<void> showSettingsDialog(BuildContext context) {
 
 /// A dialog containing app info and privacy settings.
 class SettingsDialog extends StatelessWidget {
-  const SettingsDialog({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -47,9 +47,7 @@ class SettingsDialog extends StatelessWidget {
                   const ListTile(
                     leading: Icon(Icons.grid_on),
                     title: Text('Grids'),
-                    subtitle: Text(
-                      'A logic puzzle game built with Flutter.',
-                    ),
+                    subtitle: Text('A logic puzzle game built with Flutter.'),
                   ),
                   ListTile(
                     leading: const Icon(Icons.tag),
@@ -89,7 +87,7 @@ class SettingsDialog extends StatelessWidget {
 }
 
 class _SectionHeader extends StatelessWidget {
-  const _SectionHeader({required this.title, required this.theme});
+  const new({required this.title, required this.theme});
 
   final String title;
   final ThemeData theme;

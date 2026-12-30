@@ -31,9 +31,7 @@ void main() {
           ),
           ChangeNotifierProvider(create: (_) => ThemeProvider()),
         ],
-        child: const MaterialApp(
-          home: WorldMapScreen(),
-        ),
+        child: const MaterialApp(home: WorldMapScreen()),
       ),
     );
 

@@ -3,7 +3,7 @@ description: CLI tools for Grids puzzle game.
 publish_to: none
 
 environment:
-  sdk: ^3.11.0
+  sdk: ^3.14.0
 
 resolution: workspace
 
@@ -17,4 +17,4 @@ dependencies:
 
 dev_dependencies:
   test: any
-  very_good_analysis: ^10.2.0
+  very_good_analysis: ^11.1.0

@@ -6,12 +6,10 @@ import 'package:test/test.dart';
 void main() {
   group('DiamondValidator', () {
     test('Zero diamonds is valid', () {
-      final grid = GridFormat.parse(
-        '''
+      final grid = GridFormat.parse('''
         . .
         . .
-      ''',
-      );
+      ''');
 
       final area = [
         const GridPoint(0),
@@ -24,13 +22,11 @@ void main() {
     });
 
     test('Exactly two diamonds of same color is valid', () {
-      final grid = GridFormat.parse(
-        '''
+      final grid = GridFormat.parse('''
         Ro . .
         . Ro .
         . . .
-      ''',
-      );
+      ''');
 
       final area = [
         const GridPoint(0),
@@ -43,13 +39,11 @@ void main() {
     });
 
     test('One diamond is invalid', () {
-      final grid = GridFormat.parse(
-        '''
+      final grid = GridFormat.parse('''
         Ko . .
         . . .
         . . .
-      ''',
-      );
+      ''');
 
       final area = [const GridPoint(0), const GridPoint(3)];
 
@@ -59,19 +53,13 @@ void main() {
     });
 
     test('Three diamonds of same color is invalid', () {
-      final grid = GridFormat.parse(
-        '''
+      final grid = GridFormat.parse('''
         Ro Ro .
         Ro . .
         . . .
-      ''',
-      );
+      ''');
 
-      final area = [
-        const GridPoint(0),
-        const GridPoint(1),
-        const GridPoint(3),
-      ];
+      final area = [const GridPoint(0), const GridPoint(1), const GridPoint(3)];
 
       final result = diamondValidator.validate(grid, area);
       expect(result.isValid, isFalse);
@@ -79,12 +67,10 @@ void main() {
     });
 
     test('Two diamonds of different colors is NOT a match', () {
-      final grid = GridFormat.parse(
-        '''
+      final grid = GridFormat.parse('''
         Ro Bo .
         . . .
-      ''',
-      );
+      ''');
 
       final area = [const GridPoint(0), const GridPoint(1)];
 
@@ -93,13 +79,11 @@ void main() {
     });
 
     test('Paired colors pass even if another color is unpaired', () {
-      final grid = GridFormat.parse(
-        '''
+      final grid = GridFormat.parse('''
         Ro Ro .
         Bo . .
         . . .
-      ''',
-      );
+      ''');
 
       final area = [const GridPoint(0), const GridPoint(1), const GridPoint(3)];
 
@@ -110,13 +94,11 @@ void main() {
     });
 
     test('Dashes and Numbers pair properly with diamonds', () {
-      final grid = GridFormat.parse(
-        '''
+      final grid = GridFormat.parse('''
         Ro R- .
         R1 . .
         .  . .
-      ''',
-      );
+      ''');
 
       // Contains red diamond, red dash, red number. Total = 3. Should fail.
       final area = [const GridPoint(0), const GridPoint(1), const GridPoint(3)];
@@ -127,13 +109,11 @@ void main() {
     });
 
     test('Colors without diamonds are ignored by DiamondValidator', () {
-      final grid = GridFormat.parse(
-        '''
+      final grid = GridFormat.parse('''
         B- B- B-
         .  .  .
         .  .  .
-      ''',
-      );
+      ''');
 
       // 3 blue dashes.
       final area = [const GridPoint(0), const GridPoint(1), const GridPoint(2)];
@@ -145,37 +125,31 @@ void main() {
     });
 
     test('Flowers pair with diamonds of their emitted colors', () {
-      final grid = GridFormat.parse(
-        '''
+      final grid = GridFormat.parse('''
         Yo F4 .
         .  .  .
         .  .  .
-      ''',
-      );
+      ''');
       // F4 has 4 yellow petals = CellColor.yellow.
       // 1 yellow diamond + 1 yellow flower = 2 yellow mechanics.
       final area1 = [const GridPoint(0), const GridPoint(1)];
       expect(diamondValidator.validate(grid, area1).isValid, isTrue);
 
-      final grid2 = GridFormat.parse(
-        '''
+      final grid2 = GridFormat.parse('''
         Po F0 .
         .  .  .
         .  .  .
-      ''',
-      );
+      ''');
       // F0 has 0 yellow petals, 4 purple petals = CellColor.purple.
       // 1 purple diamond + 1 purple flower = 2 purple mechanics.
       final area2 = [const GridPoint(0), const GridPoint(1)];
       expect(diamondValidator.validate(grid2, area2).isValid, isTrue);
 
-      final grid3 = GridFormat.parse(
-        '''
+      final grid3 = GridFormat.parse('''
         Yo Po .
         F2 .  .
         .  .  .
-      ''',
-      );
+      ''');
       // F2 has 2 yellow petals, 2 purple petals =
       // BOTH CellColor.yellow and purple.
       // 1 yellow diamond + yellow from flower = 2 yellow mechanics.
@@ -189,23 +163,19 @@ void main() {
     });
 
     test('Yellow Diamond vs Yellow Numbers', () {
-      final grid = GridFormat.parse(
-        '''
+      final grid = GridFormat.parse('''
         Yo Y1 .
         .  .  .
-      ''',
-      );
+      ''');
 
       // Yellow Diamond + One Yellow Number = 2 yellow mechanics (Valid)
       final areaValid = [const GridPoint(0), const GridPoint(1)];
       expect(diamondValidator.validate(grid, areaValid).isValid, isTrue);
 
-      final gridInvalid = GridFormat.parse(
-        '''
+      final gridInvalid = GridFormat.parse('''
         Yo Y1 Y2
         .  .  .
-      ''',
-      );
+      ''');
 
       // Yellow Diamond + Two Yellow Numbers = 3 yellow mechanics (Invalid)
       final areaInvalid = [

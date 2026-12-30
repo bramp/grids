@@ -78,12 +78,10 @@ void main() {
 
   group('GridFormat.parse (Colored Symbols)', () {
     test('supports R, K, Y, B prefixes for numbers', () {
-      final grid = GridFormat.parse(
-        '''
+      final grid = GridFormat.parse('''
         R1 K2
         Y3 B4
-      ''',
-      );
+      ''');
 
       final n1 = grid.getCell(grid.pointAt(0, 0)) as NumberCell;
       final n2 = grid.getCell(grid.pointAt(1, 0)) as NumberCell;

@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 /// - Negative numbers render as **outlined** dots (hollow circles), using the
 ///   absolute value to determine the dot pattern.
 class DiceDotsWidget extends StatelessWidget {
-  const DiceDotsWidget({
+  const new({
     required this.number,
     required this.dotColor,
     required this.backgroundColor,
@@ -38,9 +38,7 @@ class DiceDotsWidget extends StatelessWidget {
 
         return Padding(
           padding: EdgeInsets.all(padding),
-          child: Stack(
-            children: _buildDots(dotSize),
-          ),
+          child: Stack(children: _buildDots(dotSize)),
         );
       },
     );

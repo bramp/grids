@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -6,7 +5,7 @@ import 'package:flutter/material.dart';
 /// Neon-colored confetti rectangles burst outward from the centre, tumbling
 /// with simulated gravity and air drag.
 class ConfettiBurst extends StatefulWidget {
-  const ConfettiBurst({
+  const new({
     super.key,
     this.color = const Color(0xFF00FFCC),
     this.particleCount = 100,
@@ -36,12 +35,9 @@ class _ConfettiBurstState extends State<ConfettiBurst>
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: widget.duration,
-    );
+    _controller = AnimationController(vsync: this, duration: widget.duration);
     _pieces = _generatePieces(widget.particleCount, widget.color);
-    unawaited(_controller.forward());
+    _controller.forward();
   }
 
   @override
@@ -100,7 +96,7 @@ class _ConfettiBurstState extends State<ConfettiBurst>
 }
 
 class _Piece {
-  const _Piece({
+  const new({
     required this.vx,
     required this.vy,
     required this.spinX,
@@ -122,10 +118,7 @@ class _Piece {
 }
 
 class _ConfettiPainter extends CustomPainter {
-  const _ConfettiPainter({
-    required this.progress,
-    required this.pieces,
-  });
+  const new({required this.progress, required this.pieces});
 
   final double progress;
   final List<_Piece> pieces;

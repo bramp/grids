@@ -50,7 +50,7 @@ Widget _wrap(Widget child, {Color bg = _darkBg}) {
 /// Renders a real CyberTheme grid at [gridSize] × [gridSize] with interactive
 /// tappable cells.
 class _InteractivePuzzleGrid extends StatefulWidget {
-  const _InteractivePuzzleGrid({
+  const new({
     this.gridSize = 5,
     this.isSolved = false,
     this.showErrors = false,
@@ -134,9 +134,7 @@ class _InteractivePuzzleGridState extends State<_InteractivePuzzleGrid> {
       FlowerCell() => Center(
         child: _theme.buildFlowerMechanic(context, mechanic),
       ),
-      DashCell() => Center(
-        child: _theme.buildDashMechanic(context, mechanic),
-      ),
+      DashCell() => Center(child: _theme.buildDashMechanic(context, mechanic)),
       DiagonalDashCell() => Center(
         child: _theme.buildDiagonalDashMechanic(context, mechanic),
       ),
@@ -178,10 +176,7 @@ class _InteractivePuzzleGridState extends State<_InteractivePuzzleGrid> {
                           final hasError =
                               widget.showErrors && isLit && idx % 5 == 0;
 
-                          final mechanic = _buildMechanic(
-                            widget.mechanic,
-                            idx,
-                          );
+                          final mechanic = _buildMechanic(widget.mechanic, idx);
 
                           return SizedBox(
                             width: _referenceCellSize,
@@ -206,10 +201,7 @@ class _InteractivePuzzleGridState extends State<_InteractivePuzzleGrid> {
                                   isHovered: false,
                                   isFocused: false,
                                   isPressed: _pressedCell == idx,
-                                  child: _buildMechanicChild(
-                                    context,
-                                    mechanic,
-                                  ),
+                                  child: _buildMechanicChild(context, mechanic),
                                 ),
                               ),
                             ),
@@ -235,7 +227,7 @@ class _InteractivePuzzleGridState extends State<_InteractivePuzzleGrid> {
 /// grid). Use [childWrapBuilder] for wrapper-style animations that need to
 /// capture and distort the grid content (e.g. shader-based effects).
 class _WinAnimationPreview extends StatefulWidget {
-  const _WinAnimationPreview({
+  const new({
     required this.gridSize,
     this.animationBuilder,
     this.childWrapBuilder,
@@ -269,10 +261,7 @@ class _WinAnimationPreviewState extends State<_WinAnimationPreview> {
       fit: StackFit.expand,
       children: [
         const ColoredBox(color: _darkBg, child: SizedBox.expand()),
-        _InteractivePuzzleGrid(
-          gridSize: widget.gridSize,
-          isSolved: true,
-        ),
+        _InteractivePuzzleGrid(gridSize: widget.gridSize, isSolved: true),
       ],
     );
 
@@ -282,10 +271,7 @@ class _WinAnimationPreviewState extends State<_WinAnimationPreview> {
     } else {
       content = Stack(
         fit: StackFit.expand,
-        children: [
-          grid,
-          widget.animationBuilder!(_animKey),
-        ],
+        children: [grid, widget.animationBuilder!(_animKey)],
       );
     }
 
@@ -308,7 +294,7 @@ class _WinAnimationPreviewState extends State<_WinAnimationPreview> {
 }
 
 class BackgroundWidgetbook extends StatelessWidget {
-  const BackgroundWidgetbook({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -619,9 +605,7 @@ class BackgroundWidgetbook extends StatelessWidget {
                       min: 1,
                       max: 8,
                     );
-                    final isSolved = context.knobs.boolean(
-                      label: 'isSolved',
-                    );
+                    final isSolved = context.knobs.boolean(label: 'isSolved');
                     final showErrors = context.knobs.boolean(
                       label: 'showErrors',
                     );

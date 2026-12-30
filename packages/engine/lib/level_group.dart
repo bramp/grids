@@ -8,7 +8,7 @@ import 'package:grids_engine/level.dart';
 /// groups, forming a non-linear progression graph across the
 /// entire game.
 class LevelGroup {
-  const LevelGroup({
+  const new({
     required this.id,
     required this.title,
     required this.levels,

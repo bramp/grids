@@ -31,10 +31,7 @@ void main() {
           test('solution #$i is valid', () {
             final solution = level.knownSolutions[i];
             final puzzle = level.puzzle.copyWith(state: solution);
-            expect(
-              puzzle,
-              isValidPuzzle(validator),
-            );
+            expect(puzzle, isValidPuzzle(validator));
           });
         }
       });

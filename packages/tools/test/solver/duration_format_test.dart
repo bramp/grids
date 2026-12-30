@@ -13,26 +13,16 @@ void main() {
       expect(formatDuration(const Duration(milliseconds: 1234)), '1.23s');
       expect(formatDuration(const Duration(milliseconds: 6000)), '6.00s');
       expect(
-        formatDuration(
-          const Duration(seconds: 59, milliseconds: 999),
-        ),
+        formatDuration(const Duration(seconds: 59, milliseconds: 999)),
         '60.00s',
       );
     });
 
     test('60s or more', () {
+      expect(formatDuration(const Duration(minutes: 1, seconds: 30)), '1m30s');
+      expect(formatDuration(const Duration(minutes: 5, seconds: 1)), '5m1s');
       expect(
-        formatDuration(const Duration(minutes: 1, seconds: 30)),
-        '1m30s',
-      );
-      expect(
-        formatDuration(const Duration(minutes: 5, seconds: 1)),
-        '5m1s',
-      );
-      expect(
-        formatDuration(
-          const Duration(hours: 1, minutes: 2, seconds: 3),
-        ),
+        formatDuration(const Duration(hours: 1, minutes: 2, seconds: 3)),
         '62m3s',
       );
     });

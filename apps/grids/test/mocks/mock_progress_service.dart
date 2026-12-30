@@ -5,7 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// A mock implementation of ProgressService for testing purposes.
 /// It uses an in-memory map instead of actual SharedPreferences.
 class MockProgressService extends ProgressService {
-  MockProgressService(this.preferencesService) : super(preferencesService);
+  new(this.preferencesService) : super(preferencesService);
 
   final PreferencesService preferencesService;
 

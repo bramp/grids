@@ -21,16 +21,8 @@ void main() {
     );
     final themeProvider = ThemeProvider();
     final levelProvider = LevelProvider(progressService, analyticsService)
-      ..loadCustomPuzzle(
-        GridFormat.parse('1'),
-        id: 'size_1x1',
-      );
-    await _pumpAndMatch(
-      tester,
-      levelProvider,
-      themeProvider,
-      '1x1',
-    );
+      ..loadCustomPuzzle(GridFormat.parse('1'), id: 'size_1x1');
+    await _pumpAndMatch(tester, levelProvider, themeProvider, '1x1');
 
     // 2x2
     levelProvider.loadCustomPuzzle(
@@ -40,12 +32,7 @@ void main() {
       '''),
       id: 'size_2x2',
     );
-    await _pumpAndMatch(
-      tester,
-      levelProvider,
-      themeProvider,
-      '2x2',
-    );
+    await _pumpAndMatch(tester, levelProvider, themeProvider, '2x2');
 
     // 3x3
     levelProvider.loadCustomPuzzle(
@@ -56,12 +43,7 @@ void main() {
       '''),
       id: 'size_3x3',
     );
-    await _pumpAndMatch(
-      tester,
-      levelProvider,
-      themeProvider,
-      '3x3',
-    );
+    await _pumpAndMatch(tester, levelProvider, themeProvider, '3x3');
 
     // 4x4
     levelProvider.loadCustomPuzzle(
@@ -73,12 +55,7 @@ void main() {
       '''),
       id: 'size_4x4',
     );
-    await _pumpAndMatch(
-      tester,
-      levelProvider,
-      themeProvider,
-      '4x4',
-    );
+    await _pumpAndMatch(tester, levelProvider, themeProvider, '4x4');
 
     // 8x8
     levelProvider.loadCustomPuzzle(
@@ -94,12 +71,7 @@ void main() {
       '''),
       id: 'size_8x8',
     );
-    await _pumpAndMatch(
-      tester,
-      levelProvider,
-      themeProvider,
-      '8x8',
-    );
+    await _pumpAndMatch(tester, levelProvider, themeProvider, '8x8');
   });
 }
 
@@ -121,10 +93,7 @@ Future<void> _pumpAndMatch(
         home: Scaffold(
           backgroundColor: themeProvider.activeTheme.backgroundColor,
           body: const Center(
-            child: Padding(
-              padding: EdgeInsets.all(16),
-              child: GridWidget(),
-            ),
+            child: Padding(padding: EdgeInsets.all(16), child: GridWidget()),
           ),
         ),
       ),

@@ -27,7 +27,7 @@ const double _cellInnerTubeRadius = _cellBorderRadius - 4.4;
 const double _gridTubeRadius = _cellBorderRadius + 18;
 
 class CyberTheme extends PuzzleTheme {
-  const CyberTheme();
+  const new();
 
   @override
   String get name => 'Cyber';
@@ -272,9 +272,7 @@ class CyberTheme extends PuzzleTheme {
       duration: const Duration(milliseconds: 200),
       child: CustomPaint(
         key: ValueKey('lightning_${cell.color}'),
-        painter: _CyberLightningPainter(
-          color: _getColor(cell.color),
-        ),
+        painter: _CyberLightningPainter(color: _getColor(cell.color)),
         child: const SizedBox.expand(),
       ),
     );
@@ -303,9 +301,7 @@ class CyberTheme extends PuzzleTheme {
       duration: const Duration(milliseconds: 200),
       child: CustomPaint(
         key: ValueKey('dash_${cell.color}'),
-        painter: _CyberDashPainter(
-          color: _getColor(cell.color),
-        ),
+        painter: _CyberDashPainter(color: _getColor(cell.color)),
         child: const SizedBox.expand(),
       ),
     );
@@ -320,9 +316,7 @@ class CyberTheme extends PuzzleTheme {
       duration: const Duration(milliseconds: 200),
       child: CustomPaint(
         key: ValueKey('diagonal_dash_${cell.color}'),
-        painter: _CyberDiagonalDashPainter(
-          color: _getColor(cell.color),
-        ),
+        painter: _CyberDiagonalDashPainter(color: _getColor(cell.color)),
         child: const SizedBox.expand(),
       ),
     );
@@ -355,7 +349,7 @@ class CyberTheme extends PuzzleTheme {
 /// When [isLit], the tube is bright with multiple glow layers for a bloom
 /// effect plus a white hot-core highlight. When unlit, a dim outline is drawn.
 class _NeonTubePainter extends CustomPainter {
-  const _NeonTubePainter({
+  const new({
     required this.color,
     required this.isLit,
     this.inset = 13.0,
@@ -389,10 +383,7 @@ class _NeonTubePainter extends CustomPainter {
       size.width - inset * 2,
       size.height - inset * 2,
     );
-    final rrect = RRect.fromRectAndRadius(
-      rect,
-      Radius.circular(cornerRadius),
-    );
+    final rrect = RRect.fromRectAndRadius(rect, Radius.circular(cornerRadius));
 
     if (isLit) {
       // Wide outer glow
@@ -464,7 +455,7 @@ class _NeonTubePainter extends CustomPainter {
 }
 
 class _CyberLightningPainter extends CustomPainter {
-  const _CyberLightningPainter({required this.color});
+  const new({required this.color});
   final Color color;
 
   @override
@@ -503,7 +494,7 @@ class _CyberLightningPainter extends CustomPainter {
 }
 
 class _CyberFlowerPainter extends CustomPainter {
-  const _CyberFlowerPainter({
+  const new({
     required this.yellowPetals,
     required this.purplePetals,
     required this.yellowColor,
@@ -591,7 +582,7 @@ class _CyberFlowerPainter extends CustomPainter {
 }
 
 class _CyberDashPainter extends CustomPainter {
-  const _CyberDashPainter({required this.color});
+  const new({required this.color});
   final Color color;
 
   @override
@@ -630,7 +621,7 @@ class _CyberDashPainter extends CustomPainter {
 }
 
 class _CyberDiagonalDashPainter extends CustomPainter {
-  const _CyberDiagonalDashPainter({required this.color});
+  const new({required this.color});
   final Color color;
 
   @override

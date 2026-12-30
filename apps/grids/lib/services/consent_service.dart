@@ -11,7 +11,7 @@ import 'package:grids/services/preferences_service.dart';
 /// necessary and does not require consent.  Analytics (Firebase) is optional
 /// and requires an explicit opt-in.
 class ConsentService extends ChangeNotifier {
-  ConsentService(this._prefs, {this.debugOverride = kDebugMode}) {
+  new(this._prefs, {this.debugOverride = kDebugMode}) {
     _analyticsConsent = _prefs.getBool(_keyAnalyticsConsent);
 
     // Apply the stored preference to Firebase immediately.

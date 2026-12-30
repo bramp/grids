@@ -2,15 +2,15 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 class CheckAnswerIntent extends Intent {
-  const CheckAnswerIntent();
+  const new();
 }
 
 class NextLevelIntent extends Intent {
-  const NextLevelIntent();
+  const new();
 }
 
 class PrevLevelIntent extends Intent {
-  const PrevLevelIntent();
+  const new();
 }
 
 class GameShortcuts {

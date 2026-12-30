@@ -8,7 +8,7 @@ import 'package:grids/ui/widgets/backgrounds/background_scene.dart';
 /// The transition uses the scene's [BackgroundScene.name] as the
 /// [ValueKey] so that identical scenes don't re-animate.
 class AnimatedBackgroundSwitcher extends StatelessWidget {
-  const AnimatedBackgroundSwitcher({
+  const new({
     required this.scene,
     super.key,
     this.duration = const Duration(milliseconds: 1200),
@@ -24,10 +24,7 @@ class AnimatedBackgroundSwitcher extends StatelessWidget {
   Widget build(BuildContext context) {
     return AnimatedSwitcher(
       duration: duration,
-      child: KeyedSubtree(
-        key: ValueKey(scene.name),
-        child: scene.build(),
-      ),
+      child: KeyedSubtree(key: ValueKey(scene.name), child: scene.build()),
     );
   }
 }

@@ -9,7 +9,7 @@ import 'package:grids_engine/rule_validator.dart';
 /// "Pairing" rule: every color present in the area must have exactly two
 /// mechanics (diamonds, numbers, dashes, etc.).
 class DiamondValidator extends RuleValidator {
-  const DiamondValidator();
+  const new();
 
   @override
   ValidationResult validate(Puzzle puzzle, List<GridPoint> area) {

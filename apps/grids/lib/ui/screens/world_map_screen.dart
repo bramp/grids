@@ -8,7 +8,7 @@ import 'package:grids_engine/data/level_repository.dart';
 import 'package:provider/provider.dart';
 
 class WorldMapScreen extends StatelessWidget {
-  const WorldMapScreen({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {

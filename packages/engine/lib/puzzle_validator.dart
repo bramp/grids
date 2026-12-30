@@ -5,7 +5,7 @@ import 'package:grids_engine/validators.dart';
 /// Aggregates all cells validation and outputs the final master state
 /// of the full puzzle.
 class PuzzleValidator {
-  PuzzleValidator({
+  new({
     this.validators = const [
       diamondValidator,
       strictNumberValidator,

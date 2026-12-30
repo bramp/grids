@@ -26,60 +26,37 @@ final Map<String, BackgroundScene> backgroundScenes = {
   'AR Interface': const BackgroundScene(
     name: 'AR Interface',
     backgroundColor: _darkBg,
-    layers: [
-      ParallaxDust(),
-      ArScanLines(),
-    ],
+    layers: [ParallaxDust(), ArScanLines()],
   ),
   'Bio-Neural Network': const BackgroundScene(
     name: 'Bio-Neural Network',
     backgroundColor: _darkBg,
-    layers: [
-      ParallaxDust(),
-      BioNeuralNetwork(),
-    ],
+    layers: [ParallaxDust(), BioNeuralNetwork()],
   ),
   'Cyber (Default)': const BackgroundScene(
     name: 'Cyber (Default)',
     backgroundColor: _darkBg,
-    layers: [
-      ParallaxDust(),
-      GaussianOrbs(),
-      PlasmaLightning(),
-    ],
+    layers: [ParallaxDust(), GaussianOrbs(), PlasmaLightning()],
   ),
   'Flowing Plasma Trails': const BackgroundScene(
     name: 'Flowing Plasma Trails',
     backgroundColor: _darkBg,
-    layers: [
-      ParallaxDust(),
-      FlowingPlasmaTrails(),
-      PlasmaLightning(),
-    ],
+    layers: [ParallaxDust(), FlowingPlasmaTrails(), PlasmaLightning()],
   ),
   'Matrix Data Rain': const BackgroundScene(
     name: 'Matrix Data Rain',
     backgroundColor: _darkBg,
-    layers: [
-      ParallaxDust(),
-      MatrixDataRain(),
-    ],
+    layers: [ParallaxDust(), MatrixDataRain()],
   ),
   'Particle Accelerator': const BackgroundScene(
     name: 'Particle Accelerator',
     backgroundColor: _darkBg,
-    layers: [
-      ParallaxDust(),
-      ParticleAcceleratorRing(),
-    ],
+    layers: [ParallaxDust(), ParticleAcceleratorRing()],
   ),
   'Sound Waves': const BackgroundScene(
     name: 'Sound Waves',
     backgroundColor: _darkBg,
-    layers: [
-      ParallaxDust(),
-      SoundWaves(),
-    ],
+    layers: [ParallaxDust(), SoundWaves()],
   ),
 };
 // keep-sorted end

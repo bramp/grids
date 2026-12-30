@@ -12,7 +12,7 @@ import 'package:grids_tools/solver/solver.dart';
 /// Each puzzle is keyed by its canonical signature (rotation/color invariant).
 /// Files are named by SHA-1 hash of the key and stored in [cacheDir].
 class SolveCache {
-  SolveCache({this.cacheDir = '.cache/solve'});
+  new({this.cacheDir = '.cache/solve'});
 
   /// Directory where cache files are stored.
   final String cacheDir;

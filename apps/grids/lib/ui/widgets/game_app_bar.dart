@@ -9,7 +9,7 @@ import 'package:provider/provider.dart';
 /// The AppBar for the main game screen, containing the puzzle name,
 /// theme selector, and a debug level picker.
 class GameAppBar extends StatelessWidget implements PreferredSizeWidget {
-  const GameAppBar({super.key});
+  const new({super.key});
 
   @override
   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
@@ -47,7 +47,7 @@ class GameAppBar extends StatelessWidget implements PreferredSizeWidget {
 /// Debug-only widget: a dropdown in the AppBar for jumping directly to any
 /// puzzle by ID. Only compiled in when [kDebugMode] is true.
 class _DebugLevelPicker extends StatelessWidget {
-  const _DebugLevelPicker();
+  const new();
 
   @override
   Widget build(BuildContext context) {

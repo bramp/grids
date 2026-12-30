@@ -4,7 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// initialisation.  All other services that need persistent key-value
 /// storage depend on this rather than constructing their own instance.
 class PreferencesService {
-  PreferencesService(this._prefs);
+  new(this._prefs);
 
   final SharedPreferences _prefs;
 

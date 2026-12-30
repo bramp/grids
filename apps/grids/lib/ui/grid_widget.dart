@@ -26,7 +26,7 @@ const double _referenceCellSize = 100;
 const int _minGridDimension = 3;
 
 class GridWidget extends StatelessWidget {
-  const GridWidget({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -65,18 +65,10 @@ class GridWidget extends StatelessWidget {
               width: width * _referenceCellSize,
               height: height * _referenceCellSize,
               child: Listener(
-                onPointerDown: (details) => _handleDrag(
-                  context,
-                  details.localPosition,
-                  width,
-                  height,
-                ),
-                onPointerMove: (details) => _handleDrag(
-                  context,
-                  details.localPosition,
-                  width,
-                  height,
-                ),
+                onPointerDown: (details) =>
+                    _handleDrag(context, details.localPosition, width, height),
+                onPointerMove: (details) =>
+                    _handleDrag(context, details.localPosition, width, height),
                 onPointerUp: (_) => context.read<LevelProvider>().endDrag(),
                 onPointerCancel: (_) => context.read<LevelProvider>().endDrag(),
                 behavior: HitTestBehavior.opaque,

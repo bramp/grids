@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -8,7 +7,7 @@ import 'package:flutter/material.dart';
 /// When [mirror] is true (the default), lines appear at both the top and
 /// bottom of the screen.  When false, only the top set is drawn.
 class SoundWaves extends StatefulWidget {
-  const SoundWaves({
+  const new({
     super.key,
     this.lineCount = 3,
     this.lineSpacing = 12.0,
@@ -47,7 +46,7 @@ class _SoundWavesState extends State<SoundWaves>
       vsync: this,
       duration: const Duration(seconds: 120),
     );
-    unawaited(_controller.repeat());
+    _controller.repeat();
   }
 
   @override
@@ -80,7 +79,7 @@ class _SoundWavesState extends State<SoundWaves>
 }
 
 class _WavePainter extends CustomPainter {
-  const _WavePainter({
+  const new({
     required this.lineCount,
     required this.lineSpacing,
     required this.color,

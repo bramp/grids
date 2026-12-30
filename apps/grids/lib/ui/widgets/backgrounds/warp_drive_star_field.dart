@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -6,7 +5,7 @@ import 'package:flutter/material.dart';
 /// A hyperspace / warp-speed star field — stars spawn near the centre and
 /// accelerate outward, stretching into speed lines as they approach the edges.
 class WarpDriveStarField extends StatefulWidget {
-  const WarpDriveStarField({
+  const new({
     super.key,
     this.random,
     this.starCount = 150,
@@ -31,7 +30,7 @@ class WarpDriveStarField extends StatefulWidget {
 }
 
 class _Star {
-  _Star({
+  new({
     required this.angle,
     required this.depth,
     required this.phase,
@@ -64,7 +63,7 @@ class _WarpDriveStarFieldState extends State<WarpDriveStarField>
       // Long repeating cycle; stars recycle via their phase offset.
       duration: const Duration(seconds: 30),
     );
-    unawaited(_controller.repeat());
+    _controller.repeat();
 
     final rng = widget.random ?? Random(77);
     _stars = List.generate(widget.starCount, (_) {
@@ -105,7 +104,7 @@ class _WarpDriveStarFieldState extends State<WarpDriveStarField>
 }
 
 class _WarpPainter extends CustomPainter {
-  const _WarpPainter({
+  const new({
     required this.progress,
     required this.stars,
     required this.color,

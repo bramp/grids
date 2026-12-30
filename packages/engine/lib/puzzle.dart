@@ -10,13 +10,10 @@ import 'package:meta/meta.dart';
 @immutable
 class Puzzle {
   /// Constructor for a puzzle composed of a grid and its state.
-  const Puzzle({
-    required this.grid,
-    required this.state,
-  });
+  const new({required this.grid, required this.state});
 
   /// Factory for a completely empty puzzle, used mainly for testing.
-  factory Puzzle.empty({required int width, required int height}) {
+  factory empty({required int width, required int height}) {
     return Puzzle(
       grid: Grid.empty(width: width, height: height),
       state: GridState(width: width, height: height, bits: BigInt.zero),
@@ -65,20 +62,11 @@ class Puzzle {
 
   Puzzle toggle(GridPoint pt) {
     if (isLocked(pt)) return this;
-    return Puzzle(
-      grid: grid,
-      state: state.toggle(pt),
-    );
+    return Puzzle(grid: grid, state: state.toggle(pt));
   }
 
-  Puzzle copyWith({
-    Grid? grid,
-    GridState? state,
-  }) {
-    return Puzzle(
-      grid: grid ?? this.grid,
-      state: state ?? this.state,
-    );
+  Puzzle copyWith({Grid? grid, GridState? state}) {
+    return Puzzle(grid: grid ?? this.grid, state: state ?? this.state);
   }
 
   static final _areaCache = Expando<List<List<GridPoint>>>();

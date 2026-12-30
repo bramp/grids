@@ -7,7 +7,7 @@ import 'package:provider/provider.dart';
 /// The bottom controls for the game screen, including Previous,
 /// Check Answer, and Next buttons.
 class GameBottomBar extends StatelessWidget {
-  const GameBottomBar({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -28,9 +28,8 @@ class GameBottomBar extends StatelessWidget {
           IconButton(
             iconSize: 32,
             onPressed: hasPrev
-                ? () => context.go(
-                    '/level/${group.levels[currentIndex - 1].id}',
-                  )
+                ? () =>
+                      context.go('/level/${group.levels[currentIndex - 1].id}')
                 : null,
             icon: const Icon(Icons.arrow_back),
           ),
@@ -62,10 +61,7 @@ class GameBottomBar extends StatelessWidget {
                     : null,
                 child: const Text(
                   'Check Answer',
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                 ),
               ),
             ),
@@ -74,9 +70,8 @@ class GameBottomBar extends StatelessWidget {
           IconButton(
             iconSize: 32,
             onPressed: hasNext
-                ? () => context.go(
-                    '/level/${group.levels[currentIndex + 1].id}',
-                  )
+                ? () =>
+                      context.go('/level/${group.levels[currentIndex + 1].id}')
                 : null,
             icon: const Icon(Icons.arrow_forward),
           ),

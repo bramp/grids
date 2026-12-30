@@ -1,4 +1,5 @@
 import 'dart:typed_data';
+
 import 'package:grids_engine/cell.dart';
 import 'package:grids_engine/grid_point.dart';
 import 'package:grids_engine/puzzle.dart';

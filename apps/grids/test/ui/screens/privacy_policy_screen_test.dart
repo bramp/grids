@@ -4,9 +4,7 @@ import 'package:grids/ui/screens/privacy_policy_screen.dart';
 
 void main() {
   testWidgets('PrivacyPolicyScreen renders key sections', (tester) async {
-    await tester.pumpWidget(
-      const MaterialApp(home: PrivacyPolicyScreen()),
-    );
+    await tester.pumpWidget(const MaterialApp(home: PrivacyPolicyScreen()));
 
     // Wait for rootBundle.loadString to complete.
     await tester.pumpAndSettle();
@@ -21,25 +19,13 @@ void main() {
       find.textContaining('in Charge', findRichText: true),
       findsOneWidget,
     );
-    expect(
-      find.textContaining('Sharing', findRichText: true),
-      findsOneWidget,
-    );
-    expect(
-      find.textContaining('How Long', findRichText: true),
-      findsOneWidget,
-    );
-    expect(
-      find.textContaining('Kids', findRichText: true),
-      findsOneWidget,
-    );
+    expect(find.textContaining('Sharing', findRichText: true), findsOneWidget);
+    expect(find.textContaining('How Long', findRichText: true), findsOneWidget);
+    expect(find.textContaining('Kids', findRichText: true), findsOneWidget);
     expect(
       find.textContaining('Future Updates', findRichText: true),
       findsOneWidget,
     );
-    expect(
-      find.textContaining('Say Hi', findRichText: true),
-      findsOneWidget,
-    );
+    expect(find.textContaining('Say Hi', findRichText: true), findsOneWidget);
   });
 }

@@ -24,16 +24,8 @@ class LevelRepository {
         title: 'The Shrine',
         levels: shrineLevels,
       ),
-      'mine': LevelGroup(
-        id: 'mine',
-        title: 'The Mine',
-        levels: mineLevels,
-      ),
-      'mill': LevelGroup(
-        id: 'mill',
-        title: 'The Mill',
-        levels: millLevels,
-      ),
+      'mine': LevelGroup(id: 'mine', title: 'The Mine', levels: mineLevels),
+      'mill': LevelGroup(id: 'mill', title: 'The Mill', levels: millLevels),
       'garden': LevelGroup(
         id: 'garden',
         title: 'The Garden',

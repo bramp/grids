@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -6,7 +5,7 @@ import 'package:flutter/material.dart';
 /// A dense network of glowing bio-luminescent tendrils that pulse gently,
 /// like a neural scan of a living organism.
 class BioNeuralNetwork extends StatefulWidget {
-  const BioNeuralNetwork({
+  const new({
     super.key,
     this.nodeCount = 40,
     this.color = const Color(0xFF00FFCC),
@@ -23,7 +22,7 @@ class BioNeuralNetwork extends StatefulWidget {
 }
 
 class _Node {
-  _Node({
+  new({
     required this.position,
     required this.driftX,
     required this.driftY,
@@ -61,7 +60,7 @@ class _BioNeuralNetworkState extends State<BioNeuralNetwork>
       vsync: this,
       duration: const Duration(seconds: 240),
     );
-    unawaited(_controller.repeat());
+    _controller.repeat();
 
     _nodes = List.generate(widget.nodeCount, (_) {
       return _Node(
@@ -114,7 +113,7 @@ class _BioNeuralNetworkState extends State<BioNeuralNetwork>
 }
 
 class _NeuralPainter extends CustomPainter {
-  const _NeuralPainter({
+  const new({
     required this.nodes,
     required this.edges,
     required this.color,

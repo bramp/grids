@@ -3,7 +3,7 @@ import 'package:grids_engine/cell.dart';
 
 /// The base class for all UI visual themes.
 abstract class PuzzleTheme {
-  const PuzzleTheme();
+  const new();
 
   /// Human-readable name of the theme.
   String get name;
