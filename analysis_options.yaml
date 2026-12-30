@@ -2,6 +2,16 @@
 # check for errors, warnings, and lints.
 include: package:very_good_analysis/analysis_options.yaml
 
+analyzer:
+  errors:
+    # Flutter 3.47+ deprecated package:flutter/material.dart in favor of
+    # package:material_ui/material_ui.dart, but this repo does not yet
+    # migrate to material_ui.
+    deprecated_member_use: ignore
+    # Flutter 3.47+ annotated AnimationController methods with @awaitNotRequired,
+    # flagging existing unawaited(...) calls across animation widgets.
+    unnecessary_unawaited: ignore
+
 linter:
   rules:
     public_member_api_docs: false
